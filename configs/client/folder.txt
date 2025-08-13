@@ -1,0 +1,7 @@
+﻿文件索引	文件路劲
+folderId	folderPath
+1	ui/pfb_sss/
+2	ui/pfb_lymj/
+3	ui/pfb_hzmj/
+4	ui/pfb_componet/
+5	ui/

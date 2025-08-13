@@ -1,0 +1,4 @@
+id	GM权限	VIP等级	队伍等级	钻石	金币	房卡数
+id	GmLevel	VipLevel	Level	Crystal	Gold	RoomCard
+0	0	0	1	9999999	100000	1000000
+1	200	10	10	99999	2000000	1000000

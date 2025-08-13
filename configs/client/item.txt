@@ -1,0 +1,13 @@
+﻿物品ID	物品Name	道具描述	是否可使用bool值	物品使用类型	对应reward表ID字段	限制等级	携带经验
+ID	#名字	#道具描述	CanUse	ItemUseType	RewardList	LimitLevel	CarryExp
+0	测试用所有包	测试用所有包	TRUE	Chests	101001		
+1	测试用金币包	测试用金币包	TRUE	Chests	101001		
+2	测试用钻石包	测试用钻石包	TRUE	Chests	101001		
+3	测试用所有卡牌	测试用所有卡牌	TRUE	Chests	101001		
+4	测试用选择包	测试用选择包	TRUE	Chests	101001		
+5	测试用所有装备	测试用所有装备	TRUE	Chests	101001		
+6	测试用所有装备碎片		TRUE	Chests	101001		
+7	测试用所有罗盘		TRUE	Chests	101001		
+8	测试用所有宝石		TRUE	Chests	101001		
+9	测试用所有卡牌碎片		TRUE	Chests	101001		
+10	测试用所有宠物和碎片		TRUE	Chests	101001		

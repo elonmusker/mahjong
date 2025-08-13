@@ -1,0 +1,407 @@
+package com.ddm.server.business.global.mj.smmj;
+
+import com.ddm.common.cenum.mj.MJCEnum.OpType;
+import com.ddm.common.proto.c2s.cclass.basemj.BaseMJSet_Pos;
+import com.ddm.common.proto.c2s.iclass.smmj.SSMMJ_PosOpCard;
+import com.ddm.common.proto.c2s.iclass.smmj.SSMMJ_StartRound;
+import com.ddm.common.server.common.utils.CommTime;
+import com.ddm.common.server.websocket.def.ErrorCode;
+import com.ddm.common.server.websocket.handler.requset.WebSocketRequest;
+import com.ddm.server.business.global.mjbase.MJActMrg;
+import com.ddm.server.business.global.mjbase.NextOpType;
+import com.ddm.server.business.global.mjbase.NextRoundOpPos;
+import com.ddm.server.business.global.mjbase.abs.AbsMJRoundPos;
+import com.ddm.server.business.global.mjbase.abs.AbsMJSetRoom;
+import com.ddm.server.business.global.mjbase.abs.AbsMJSetRound;
+
+/**
+ * 三明麻将 回合逻辑 每一次等待操作，都是一个round
+ * 
+ * @author Huaxing
+ *
+ */
+
+public class SMMJSetRound extends AbsMJSetRound {
+
+	public SMMJSetRound(AbsMJSetRoom set, int roundID) {
+		this.roundID = roundID;
+		this.set = set;
+		this.room = set.getRoom();
+		this.startTime = CommTime.nowSecond();
+	}
+
+	@SuppressWarnings("rawtypes")
+	public void notifyStart() {
+		SSMMJ_StartRound other = SSMMJ_StartRound.make(this.set.getRoom().getRoomID(), getNotify_RoundInfo(-1));
+		for (int posID = 0; posID < this.room.getPlayerNum(); posID++) {		
+			if (this.roundPosDict.containsKey(posID)) {
+				SSMMJ_StartRound joinner = SSMMJ_StartRound.make(this.set.getRoom().getRoomID(), getNotify_RoundInfo(posID));
+				this.set.getRoom().notify2Pos(posID, joinner);
+			} else {
+				this.set.getRoom().notify2Pos(posID, other);
+			}
+		}
+	}
+
+	
+	public void opCard(WebSocketRequest request, int opPos, OpType opType,
+			int opCard) {
+		AbsMJRoundPos pos = this.roundPosDict.get(opPos);
+		if (null == pos) {
+			request.error(ErrorCode.NotAllow, "opPos has no round power");
+			return;
+		}
+		int opCardRet = pos.op(request, opType, opCard);
+		if (opCardRet >= 0) {
+			BaseMJSet_Pos posInfoOther = set.getMJSetPos(opPos)
+					.getNotify(false);
+			BaseMJSet_Pos posInfoSelf = set.getMJSetPos(opPos).getNotify(true);
+			this.set.getRoomPlayBack().playBack2Pos(
+					opPos,
+					SSMMJ_PosOpCard.make(room.getRoomID(), opPos,
+							posInfoSelf, opType, opCardRet, false),
+					set.getSetPosMgr().getAllPlayBackNotify());
+			for (int i = 0; i < this.room.getPlayerNum(); i++) {
+				if (i == opPos)
+					continue;
+				room.notify2Pos(i, SSMMJ_PosOpCard.make(room.getRoomID(),
+						opPos, posInfoOther, opType, opCardRet, false));
+			}
+		}
+	}
+
+
+
+	
+	public OpType checkPosList(OpType opType) {
+		if (opType == OpType.QingYiSe) {// 自摸
+			return opType;
+		} else if (opType == OpType.JinLong) {// 抢杠胡
+			return opType;
+		} else if (opType == OpType.JinQue) {// 三金倒
+			return opType;
+		} else if (opType == OpType.SanJinDao) {// 抢金
+			return opType;
+		} else if (opType == OpType.TianHu) {
+			return opType;
+		} else if (opType == OpType.DanYou) {
+			return opType;
+		} else if (opType == OpType.WHuaWGang) {// 抢杠胡
+			return opType;
+		} else if (opType == OpType.PingHu) {
+			return opType;
+		} else if (opType == OpType.Hu) {
+			return opType;
+		}else if (opType == OpType.Pass) {
+			return opType;
+		} else if (opType == OpType.Out) {
+			return opType;
+		}
+
+		return null;
+	}
+
+
+	public boolean startWithGetCard(int pos, boolean isNormalMo) {
+		// 抓牌
+		if (null == this.set.getMJSetPos(pos).getmSetPos().getHandCard()) { // 作弊情况下，已经有手牌
+			if (null == this.set.getCard(pos, isNormalMo))
+				return false;
+		}
+		if (this.set.isAtFirstHu()) {
+			SMMJSetPosMgr fSetPosMgr = (SMMJSetPosMgr) this.set.getSetPosMgr();
+			fSetPosMgr.startSetApplique();
+			MJActMrg.getKaiJin(MJActMrg.NORMAL).getKaiJinCard(this.set);
+			this.set.sendSetPosCard();
+			this.set.getSetPosMgr().checkOpType(this.set.getDPos(), 0,OpType.TianHu);
+			NextOpType nOpType = this.set.getSetPosMgr().exeCardAction(OpType.TianHu);
+			if (null != nOpType) {
+				AbsMJRoundPos tmPos = new SMMJRoundPos(this, nOpType.getNextPos());
+				tmPos.addOpType(nOpType.getRecv());
+				tmPos.addOpType(OpType.Pass);
+				this.roundPosDict.put(tmPos.getOpPos(), tmPos);
+				return true;
+			}
+			this.set.setAtFirstHu(false);
+		}
+		return MJRoundPos(pos);
+	}
+	
+	
+	private boolean MJRoundPos (int pos) {
+		AbsMJRoundPos tmPos = new SMMJRoundPos(this, pos);
+		tmPos.getPos().getmSetPos().cleanOpCardType();
+		tmPos.addOpType(tmPos.getPos().recieveOpTypes());
+		tmPos.addOpType(OpType.Out);
+		this.roundPosDict.put(tmPos.getOpPos(), tmPos);
+		return true;
+	}
+
+	// 尝试开始回合, 如果失败，则set结束
+	public boolean tryStartRound() {
+
+		AbsMJSetRound preRound = getPreRound(); // 前一个可参考的操作round
+		// 第一次，庄家作为操作者，抓牌，等待出牌
+		if (null == preRound) {
+			int opPos = this.set.getDPos();
+			if (!startWithGetCard(opPos, true))
+				return false;
+			this.notifyStart();
+			return true;
+		}
+
+		// 上轮出牌
+		if (preRound.getOpType() == OpType.Out) {
+			return tryStartRoundOut(preRound);
+		}
+		// 上一轮接牌， 本轮继续出牌
+		if (preRound.getOpType() == OpType.Peng) {
+			return tryStartRoundPeng(preRound);
+		}
+		// 上一轮接牌， 本轮继续出牌
+		if (preRound.getOpType() == OpType.Chi) {
+			return tryStartRoundChi(preRound);
+		}
+		// 上一轮明杠，等抢胡，或者继续抓牌
+		if (preRound.getOpType() == OpType.Gang || preRound.getOpType() == OpType.JieGang) {
+			return tryStartRoundGang(preRound);			
+		}
+		// 上一轮暗杠，本轮继续抓牌
+		if (preRound.getOpType() == OpType.AnGang) {
+			return tryStartRoundAnGang(preRound);
+		}
+		// 上一轮放弃接牌
+		if (preRound.getOpType() == OpType.Pass) {
+			return tryStartRoundPass(preRound);
+		}
+
+		return false;
+	}
+
+	// / ==================================================
+
+	/**
+	 * 打牌
+	 * @param preRound
+	 * @return
+	 */
+	private boolean tryStartRoundOut (AbsMJSetRound preRound) {
+		int opPos = preRound.getOpPos();
+		// 出牌对应的接手操作
+		if (preRound.sizeNextRoundOpList() > 0) {
+			NextRoundOpPos<AbsMJSetRound> curOpPos = preRound
+					.removeNextRountOpList(0);
+			for (int pos : curOpPos.opPos) {
+				AbsMJRoundPos nextPos = new SMMJRoundPos(this, pos);
+				nextPos.addOpType(curOpPos.recieveOpTypes);
+				nextPos.addOpType(OpType.Pass);
+				this.roundPosDict.put(nextPos.getOpPos(), nextPos);
+			}
+			this.waitDealRound = preRound; // 本轮，接手处理 preRound
+			this.notifyStart();
+			return true;
+		}
+		// 无人接手
+		else {
+			// 只能顺序的抓牌，打牌
+			opPos = (opPos + 1) % this.room.getPlayerNum();
+			if (!startWithGetCard(opPos, true))
+				return false;
+			notifyStart();
+			return true;
+		}
+	}
+	
+	/**
+	 * 碰
+	 * @param preRound
+	 * @return
+	 */
+	//TODO SMMJTEST
+	private boolean tryStartRoundPeng (AbsMJSetRound preRound) {
+		AbsMJRoundPos nextPos = new SMMJRoundPos(this, preRound.getOpPos());
+
+		nextPos = nextPosOpType(nextPos);
+		this.roundPosDict.put(nextPos.getOpPos(), nextPos);
+		
+		notifyStart();
+		return true;
+	}
+	
+	/**
+	 * 吃
+	 * @param preRound
+	 * @return
+	 */
+	private boolean tryStartRoundChi (AbsMJSetRound preRound) {
+		AbsMJRoundPos nextPos = new SMMJRoundPos(this, preRound.getOpPos());
+		nextPos = nextPosOpType(nextPos);
+		this.roundPosDict.put(nextPos.getOpPos(), nextPos);
+
+		notifyStart();
+		return true;
+	}
+	
+	/**
+	 * 补杠、接杠
+	 * @param preRound
+	 * @return
+	 */
+	private boolean tryStartRoundGang (AbsMJSetRound preRound) {
+		// 上次的出牌，需要继续处理
+		if (preRound.sizeNextRoundOpList() > 0) {
+			NextRoundOpPos<AbsMJSetRound> curOpPos = preRound
+					.removeNextRountOpList(0);
+			// 继续接手处理 抢杠胡
+			for (int pos : curOpPos.opPos) {
+				AbsMJRoundPos nextPos = new SMMJRoundPos(this, pos);
+				nextPos.addOpType(curOpPos.recieveOpTypes);
+				nextPos.addOpType(OpType.Pass);
+				this.roundPosDict.put(nextPos.getOpPos(), nextPos);
+			}
+			this.waitDealRound = preRound; // 本轮，接手处理 preRound
+			notifyStart();
+			return true;
+		} else {
+			// 继续抓牌
+			int opPos = preRound.getOpPos();
+			if (!startWithGetCard(opPos, false))
+				return false;
+			notifyStart();
+			return true;
+		}
+
+	}
+
+	/**
+	 * 暗杠
+	 * @param preRound
+	 * @return
+	 */
+	private boolean tryStartRoundAnGang (AbsMJSetRound preRound) {
+		if (!startWithGetCard(preRound.getOpPos(), false))
+			return false;
+		notifyStart();
+		return true;
+	}
+	
+	/**
+	 * 过
+	 * @param preRound
+	 * @return
+	 */
+	private boolean tryStartRoundPass (AbsMJSetRound preRound) {
+		if (preRound.getWaitDealRound() != null) {
+			preRound = preRound.getWaitDealRound();
+		}
+		// 上次的出牌，需要继续处理
+		if (preRound.sizeNextRoundOpList() > 0) {
+			NextRoundOpPos<AbsMJSetRound> curOpPos = preRound
+					.removeNextRountOpList(0);
+			// 继续接手处理
+			for (int pos : curOpPos.opPos) {
+				AbsMJRoundPos nextPos = new SMMJRoundPos(this, pos);
+				nextPos.addOpType(curOpPos.recieveOpTypes);
+				nextPos.addOpType(OpType.Pass);
+				this.roundPosDict.put(nextPos.getOpPos(), nextPos);
+			}
+			this.waitDealRound = preRound; // 本轮，接手处理 preRound
+			notifyStart();
+			return true;
+		} else {
+			if (set.isAtFirstHu())
+				return checkAtFirstHu();
+			
+			if (preRound.getOpType() == OpType.Out) {
+				// 无法再处理了，下家抓牌
+				// 获取用户位置ID
+				return checkQtherPing();
+			} else {
+				if (OpType.Out.equals(set.getDoOpType())) {
+					return checkQtherPing();
+				}
+				
+				for (int i = 0; i < this.room.getPlayerNum(); i++) {
+					if (set.getMJSetPos(i).getmSetPos().getHandCard() != null) {
+						AbsMJRoundPos nextPos = new SMMJRoundPos(this, i);
+						nextPos.addOpType(OpType.Out);
+						this.roundPosDict.put(nextPos.getOpPos(), nextPos);
+					}
+				}
+			}
+			notifyStart();
+			return true;
+		}
+	}
+	
+	/**
+	 * 检查平胡
+	 * 
+	 * @param opPos
+	 * @return 1：其他人可以抢杠胡 2、没有人，3、不是抢杠胡操作
+	 */
+	public boolean checkQtherPing() {
+		NextOpType nOpType = this.set.getSetPosMgr().exeCardAction(
+				OpType.Out);
+		if (null != nOpType)
+			return returnOpType(nOpType);
+		// 继续抓牌
+		int opPos = (set.getLastOpPos() + 1) % this.room.getPlayerNum();
+		if (!startWithGetCard(opPos, false)) {
+			return false;
+		}
+		notifyStart();
+		return true;
+	}
+
+	/**
+	 * 天胡
+	 * @return
+	 */
+	public boolean checkAtFirstHu() {
+		NextOpType nOpType = this.set.getSetPosMgr().exeCardAction(OpType.TianHu);
+		if (null != nOpType)
+			return returnOpType(nOpType);
+		AbsMJRoundPos nextPos = new SMMJRoundPos(this, this.set.getDPos());
+		nextPos = nextPosOpType(nextPos);
+		this.roundPosDict.put(nextPos.getOpPos(), nextPos);
+		this.set.setAtFirstHu(false);
+		notifyStart();
+		return true;
+	}
+	
+	/**
+	 * 返回动作类型
+	 * 
+	 * @param nOpType
+	 * @param opType
+	 * @return
+	 */
+	protected boolean returnOpType(NextOpType nOpType) {
+		AbsMJRoundPos nextPos = new SMMJRoundPos(this, nOpType.getNextPos());
+		nextPos.addOpType(nOpType.getRecv());
+		nextPos.addOpType(OpType.Pass);
+		this.roundPosDict.put(nextPos.getOpPos(), nextPos);
+		notifyStart();
+		return true;
+	}
+
+	@Override
+	public AbsMJRoundPos nextPosOpType(AbsMJRoundPos nextPos) {
+		if (nextPos.getPos().checkOpType(0, OpType.TingYouJin)) {
+			nextPos.addOpType(OpType.TingYouJin);
+		} else {
+			if (nextPos.getPos().checkOpType(0, OpType.Ting))
+				nextPos.addOpType(OpType.Ting);
+		}	
+		if (nextPos.getPos().checkOpType(0, OpType.AnGang))
+			nextPos.addOpType(OpType.AnGang);
+		nextPos.addOpType(OpType.Out);
+		return nextPos;
+	}
+
+
+
+
+
+}

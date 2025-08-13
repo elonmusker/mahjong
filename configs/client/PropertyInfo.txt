@@ -1,0 +1,19 @@
+字段名	字段值	备注
+Property	Value	Text
+Hero_FirstGeneralIDList	[1052]	新建角色初始化默认卡牌
+Hero_NewHeroDataDict	{"Gold":0, "Diamond":0,"VipLv":0}	新角色默认数据
+Hero_IconInfo	{"1":"HeadIcon01","2":"HeadIcon02","3":"HeadIcon03","4":"HeadIcon04","5":"HeadIcon05","6":"HeadIcon06","7":"HeadIcon07","8":"HeadIcon08","9":"HeadIcon09","10":"HeadIcon10"}	玩家头像ICON
+Server_GMIPList	["127.0.0.1"]	GM命令允许IP列表
+Server_LimitPlayerIPList	["123.181.234", "124.225.177"]	限制登录IP列表
+IsShowFormName	0	是否显示界面名
+AAAAAAAAAAAAAA	1	---------------------分割线(上面配置通用的)------------------------------
+GameHelp_gz_jbwf	230	基本玩法Y位置设置值
+GameHelp_gz_jbfx	1287	基本番型Y位置设置值
+GameHelp_gz_tsgz	1598	特殊规则Y位置设置值
+GameHelp_gz_jsgz	2080	结算规则Y位置设置值
+HZRoom_WaitTick	6000	闪电出牌时间
+UIZhaMaDisplayTime	2000	牌局结算扎码显示时间
+UIJoinFirstJoinMove	0.5	UIJoinFirst输入框移动速度
+UIJoinFirstRoomMove	0.5	UIJoinFirst加入房间按钮移动速度
+UIJoinFirstGuidMove	0.5	UIJoinFirst加入工会按钮移动速度
+HeadShowMesssageTime	4000	房间快捷聊天内容显示时间

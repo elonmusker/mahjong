@@ -1,0 +1,22 @@
+package com.ddm.server.core.network.client2game.handler.club;
+
+import com.ddm.common.server.websocket.exception.WSException;
+import com.ddm.common.server.websocket.handler.requset.WebSocketRequest;
+import com.ddm.server.business.global.club.ClubMgr;
+import com.ddm.server.business.player.Player;
+import com.ddm.server.core.network.client2game.handler.PlayerHandler;
+
+import java.io.IOException;
+
+/*
+ * 获取俱乐部列表
+ * @authot zaf
+ * */
+
+public class CClubGetRoomCardAttention extends PlayerHandler {
+
+	@Override
+	public void handle(Player player, WebSocketRequest request, String message) throws WSException, IOException {
+		ClubMgr.getInstance().onGetClubRoomCardAttention(request, player);
+	}
+}

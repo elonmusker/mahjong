@@ -1,0 +1,25 @@
+索引	GMType(1:are,2:rank)	GM指令	说明	参数说明
+Index	GMType	CMD	Title	Text
+1	1	hz enterall	随机筛选进入	（属性名，属性值）
+2	1	hz readyall	所有人准备	（属性名，属性值）
+3	1	hz coall	所有人继续	（属性名，属性值）
+4	1	hz setd 0 1101,1102	设置下局位置手牌13张	（属性名，属性值）
+5	1	hz newSet	开启新的一局	()
+6	1	hz endSet	结束当前局	(房间ID)
+7	1	hz setcard 0 1101	强制摸牌	()
+8	1	hz endRoom	结束当前房间	()
+9	1	family familyBest	工会最佳	()
+10	1	family bestRefresh	昨日最佳刷新	()
+11	1	family randPlayerRankValue 14	随机胜局排行版	()
+12	1	family randPlayerRankValue 15	随机积分排行版	()
+13	1	family clearPlayerRank	清除玩家自身排行数据	()
+14	1	family clearRank 14	清除胜局排行版	()
+15	1	family clearRank 15	清除积分排行版	()
+16	1	player addProperty 1 10000	增加金币	()
+17	1	player addProperty 1 10000	增加钻石	()
+18	1	player addProperty 6 10000	增加房卡	()
+19	1	player addProperty 7 10000	增加闪电卷	()
+20	1	player setProperty 1 9999999	设置金币	()
+21	1	player setProperty 1 9999999	设置钻石	()
+22	1	player setProperty 6 9999999	设置房卡	()
+23	1	player setProperty 7 9999999	设置闪电卷	()

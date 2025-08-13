@@ -1,0 +1,27 @@
+﻿ID	备注	起始参照	起始第一次触发秒数	循环间隔 至少为1	触发事件列表	事件值
+Index	Comment	StartRefer	FirstSec	Interval	EventTypes	EventValues
+1	每日0点触发	NowDay	0	86400	Day_h0	
+2	每日3点触发	NowDay	10800	86400	Day_h4	
+3	每日8点触发	NowDay	28800	86400	Day_h8	
+4	每日9点触发	NowDay	32400	86400	Day_h9	
+5	每日12点触发	NowDay	43200	86400	Day_h12	
+6	每日18点触发	NowDay	64800	86400	Day_h18	
+7	每日20点触发	NowDay	72000	86400	Day_h20	
+8	每日21点触发	NowDay	75600	86400	Day_h21	
+9	每日22点触发	NowDay	79200	86400	Day_h22	
+10	每日14点触发	NowDay	50400	86400	Day_h14
+11	每周星期一0点	NowWeek	0	604800	Week_d1h0	
+12	每周星期一3点	NowWeek	97200	604800	Week_d1h4	
+20	每隔5分钟	NowSec	300	300	Every_m5	
+21	每隔15分钟	NowSec	900	900	Every_m15	
+22	每隔30分钟	NowSec	1800	1800	Every_m30	
+23	每隔一小时	NowDay	0	3600	Every_h1	
+24	每隔两小时	NowDay	0	7200	Every_h2	
+25	每隔三小时	NowDay	0	10800	Every_h3	
+26	每隔四小时	NowDay	0	14400	Every_h4	
+27	每隔六小时	NowDay	0	21600	Every_h6	
+28	每隔八小时	NowDay	0	28800	Every_h8	
+29	每隔十二小时	NowDay	0	43200	Every_h12
+30	每隔5秒钟	NowSec	5	5	Every_ms5		
+
+

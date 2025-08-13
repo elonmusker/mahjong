@@ -1,0 +1,20 @@
+vip等级	vip升级充值RMB总值	礼包原始价格	礼包价格	礼包奖励1类型	额外特权	礼包说明	商品名
+VipLv	NeedTotalRMB	OriginalPresentDiamond	PresentDiamond	PresentRewardDict	VipPrivilege	PresentText	ShopItemName
+0	6	0	0	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	0	10000金币	Vip0超值礼包
+1	30	1000	58	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	战斗可加速1级	50000金币、牡丹锅*20	Vip1超值礼包
+2	50	1000	98	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	战斗可加速2级	紫色防具*2、宝箱*3	Vip2超值礼包
+3	100	1000	198	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	扫荡副本不产生CD	紫色坐骑*2、宝箱*5	Vip3超值礼包
+4	200	1000	298	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	可购买投资理财	紫色武器*2、宝箱*8	Vip4超值礼包
+5	300	1000	588	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	头像绿色外框	5星随机卡牌、金币*100000	Vip5超值礼包
+6	500	1000	738	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	副本、竞技场可跳过战斗看结果	5星选择卡牌、魔法粉尘*5	Vip6超值礼包
+7	700	1000	1098	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	通关副本即可激活扫荡	5星选择卡牌、魔法粉尘*5、牡丹锅*30	Vip7超值礼包
+8	1000	1000	588	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	头像蓝色外框	橙色防具（王者披风）、宝箱*5	Vip8超值礼包
+9	1500	1000	788	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	好友上限增加10个	橙色坐骑（萨罗梅）、宝箱*8	Vip9超值礼包
+10	2000	1000	998	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	头像紫色外框	橙色武器（村麻纱）、宝箱*10	Vip10超值礼包
+11	4000	1000	1598	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	十连抽8折	稀有随机卡、魔法粉尘*5	Vip11超值礼包
+12	6000	1000	1998	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	头像橙色外框	稀有选择卡、魔法粉尘*5、牡丹锅*50	Vip12超值礼包
+13	10000	1000	2008	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	魔法天赋升级成功率+10%	稀有选择卡、橙色防具（死霸装）、牡丹锅*60	Vip13超值礼包
+14	15000	1000	2058	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	头像红色外框	稀有选择卡、橙色坐骑（爱车银）、宝箱*10	Vip14超值礼包
+15	30000	1000	2588	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	卡牌进阶成功率+10%	稀有选择卡、橙色武器（天锁斩月）、魔法粉尘*5	Vip15超值礼包
+16	60000	1000	6666	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	特制聊天边框	Iphone 20、钢铁战甲、黄金跑车	Vip16超值礼包
+17	999999	1000	8888	{"Gold":1000,"ItemInfo":{"1000":1},"GeneralInfo":{"1000":1},"GeneralChipInfo":{"1001":10}}	培养属性上升概率+10%	土豪外框（暂未制作）、黑摩可拿*3、活动选择卡*1	Vip17超值礼包

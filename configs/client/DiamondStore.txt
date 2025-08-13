@@ -1,0 +1,29 @@
+﻿商品ID	商品名称	商品价格(RMB)	兑换数量	额外奖励	图标	商品类型(0乐豆,1房卡,2兑换券)	渠道类型(0安卓,1IOS,2通用)
+AppID	AppName	AppPrice	DiamondNum	ExtraReward	ImageName	goodsType	channelType
+1	维达卫生纸	30	1	3001	icon_ex1	2	2
+2	金龙鱼大米	45	1	3002	icon_ex2	2	2
+3	金龙鱼花生油	45	1	3003	icon_ex3	2	2
+4	美的电水壶	150	1	3004	icon_ex4	2	2
+5	九阳豆浆机	200	1	3005	icon_ex5	2	2
+6	苏泊尔电饭煲	300	1	3006	icon_ex6	2	2
+7	美的微波炉	500	1	3007	icon_ex7	2	2
+8	PlayStation 4	3000	1	3008	icon_ex8	2	2
+9	sony液晶电视	4000	1	3008	icon_ex9	2	2
+10	oppo R11	4000	1	3008	icon_ex10	2	2
+11	iPhone X	10000	1	3008	icon_ex11	2	2
+12	房卡	6	3	3001	icon_card1	1	2
+13	房卡	18	9	3002	icon_card2	1	2
+14	房卡	30	16	3003	icon_card3	1	2
+15	房卡	68	35	3004	icon_card4	1	2
+16	房卡	128	70	3005	icon_card5	1	2
+17	房卡	168	95	3006	icon_card6	1	2
+18	房卡	298	170	3007	icon_card6	1	2
+19	房卡	618	360	3008	icon_card6	1	2
+20	乐豆	4	24000	3006	ledou1	0	2
+21	乐豆	12	73000	3006	ledou2	0	2
+22	乐豆	36	220000	3006	ledou3	0	2
+23	乐豆	60	380000	3006	ledou4	0	2
+24	乐豆	100	650000	3006	ledou5	0	2
+25	乐豆	200	1320000	3006	ledou6	0	2
+26	乐豆	600	4050000	3006	ledou7	0	2
+27	乐豆	1000	7000000	3006	ledou8	0	2

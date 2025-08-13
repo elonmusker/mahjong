@@ -1,0 +1,3 @@
+事件ID(同时间ID小的先触发)	事件类型	事件名	星期几	触发时间(小时)	触发时间(分钟)	模块名
+EventID	EventType	EventName	TimeWeekDay	TimeHour	TimeMinute	ScriptPath
+1	3	玩家天事件	0	0	0	ThingLogic/Hero_DayEvent

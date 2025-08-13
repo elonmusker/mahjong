@@ -1,0 +1,2 @@
+资源ID	预制资源路径	组件名	缩放倍数
+ModelRes	FilePath	ComponentName	Scale

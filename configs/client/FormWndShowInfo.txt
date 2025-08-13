@@ -1,0 +1,2 @@
+索引	界面名	控件路径	条件类型	开启等级	显示类型(1:锁,2:隐藏)
+Index	FormName	WndPath	ConditionType	ConditionValue	ShowType

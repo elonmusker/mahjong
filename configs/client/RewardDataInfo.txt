@@ -1,0 +1,2 @@
+奖励数据ID	数据类型	配置表ID	备注
+RewardDataID	RewardDataType	TableKey	Remark

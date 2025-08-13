@@ -1,0 +1,27 @@
+提示触发条件	提示说明	强化	升星	宝石	技能	翅膀	经脉	装备副本	宝石副本	经脉副本	神装	决战	世界boss	竞技场	邮件	签到	一键换装	转生	开启新角色	仇人	决战宝图
+id	#Name	Strengthen	Star	Gem	Skill	Wing	Meridian	EquipInstance	GemInstance	MeridianInstance	GodEquip	Droiyan	WorldBoss	Arena	Email	Sign	OneKeyEquip	Rebirth	UnlockChar	DroiyanEnemies	DroiyanTreasure
+Gold	金币	TRUE	TRUE		TRUE																
+Crystal	元宝																				
+StrengthenMaterial	强化石	TRUE																			
+GemMaterial	宝石			TRUE																	
+StarMaterial	星石		TRUE																		
+MerMaterial	经脉丹						TRUE														
+WingMaterial	羽毛					TRUE															
+EquipInstanceMaterial	装备副本材料							TRUE													
+GemInstanceMaterial	宝石副本材料								TRUE												
+MeridianInstanceMaterial	经脉副本材料									TRUE											
+RedPiece	红装碎片										TRUE										
+Lv	等级	TRUE			TRUE			TRUE	TRUE	TRUE	TRUE						TRUE	TRUE	TRUE		
+Equip	穿上或脱下装备	TRUE									TRUE						TRUE				
+Droiyan	决战											TRUE									
+WorldBoss	世界boss												TRUE								
+Arena	竞技场													TRUE							
+Email	邮件														TRUE						
+Sign	签到															TRUE					
+UnlockChar	开启新角色	TRUE	TRUE	TRUE	TRUE	TRUE	TRUE				TRUE						TRUE		TRUE		
+AddEquip	添加新装备																TRUE				
+DelEquip	删除装备																TRUE				
+Exp	获得经验																	TRUE			
+Vip	VIP																		TRUE		
+DroiyanEnemies	仇人																			TRUE	
+DroiyanTreasure	决战宝图																				TRUE

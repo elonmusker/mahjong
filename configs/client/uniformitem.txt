@@ -1,0 +1,6 @@
+﻿统一物品ID	品质	实际物品类型,枚举类型	物品ID	物品名称	物品名称	物品图标ID	掉落物品图标	物品介绍	物品介绍	售价
+id	Quality	Type	ItemID	#Name	Name	Icon	DropIcon	#Description	Description	Price
+1	1	Gold		@currency_Gold	铜钱	item1_jpg	icon_gold_png		钱不是万能的，但没有钱是万万不能的。	
+2	5	Crystal		@currency_Crystal	元宝	item2_jpg	icon_crystal_png		元宝越多，游戏越好玩。	
+3	1	Exp		@currency_TeamExp	经验	item3_jpg			有经验就可以升级，等级越高越强大。	
+4	1	VipExp		@currency_VipExp	VIP经验	item0003_jpg			累计可提升VIP等级。	

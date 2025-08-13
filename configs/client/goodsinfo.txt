@@ -1,0 +1,3 @@
+﻿ID	货物标题	UniformItem的ID	打折类型（？）	消费货币类型	消费类型权重	单价	折扣后的价格	限时时间（单位秒，无限时填0）	备注
+ID	Title	UniformID	DiscountType	CostUniformId	CostWeight	Price	Discount	TimeLimit	#Comment
+

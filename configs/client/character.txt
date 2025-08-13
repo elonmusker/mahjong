@@ -1,0 +1,5 @@
+﻿卡牌ID	门派	备注	头像	模型	攻击范围	移动速度	技能弹道	技能
+id	Type	Name	Icon	Model	RNG	SPD	SkillBullet1	SkillList
+1001	gumu	古墓	tou1_png	gumu1	180	750		1;2;3;4;5
+1002	tianlong	天龙	tou2_png	tianlong1	100	800		11;12;13;14;15
+1003	xiaoyao	逍遥	tou3_png	xiaoyao1	280	700		21;22;23;24;25

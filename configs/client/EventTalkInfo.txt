@@ -1,0 +1,2 @@
+对话ID	发言方	数据ID	发言内容
+TalkID	TalkType	UserData	TalkText

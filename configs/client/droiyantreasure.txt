@@ -1,0 +1,6 @@
+﻿统一物品ID	藏宝图	需要等级	打开时间	掉落概率 万分比	关联奖励	锁住的Icon	可以开启时的Icon		普通决斗红名掉落权重	复仇掉落权重
+id	Name	LevelMax	Time	Rate	Reward	LockIcon	Icon	Quality	NormalWeight	RevengeWeight
+1001	藏宝图	10	1800	3500	700001	cangbaotu_jpg	cangbaotu_jpg	1	10	10
+1002	藏宝图	20	2700	1500	700002	cangbaotu_jpg	cangbaotu_jpg	2	20	10
+1003	藏宝图	30	3600	1000	700003	cangbaotu_jpg	cangbaotu_jpg	3	30	10
+1004	藏宝图	40	5400	500	700004	cangbaotu_jpg	cangbaotu_jpg	4	40	10

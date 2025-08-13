@@ -1,0 +1,5 @@
+﻿商店类型	消耗代币	消耗数量	免费刷新最大次数	能否手动刷新	能否自动刷新	是否显示下次刷新时间	商品购买消耗的货币	商店里tab上的icon	商店名字备注	商店名字
+id	UniformId	Count	StoreFreeRefreshTimes	ManualRefresh	AutoRefresh	ShowNextRefreshTime	CurrencyList	Icon	#Name	Name
+EquipStore	2	20	10	TRUE	TRUE	FALSE	1;2		装备商店	$Win_ShopMarket_SoulStore
+ItemStore	2	20	99999	TRUE	FALSE	TRUE	1;2		道具商店	$Win_ShopMarket_TowerStore
+ArenaStore	2	20	99999	TRUE	FALSE	TRUE	1;2		道具商店	$Win_ShopMarket_TowerStore

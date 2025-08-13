@@ -1,0 +1,10 @@
+﻿部位id	强化属性	宝石属性
+id	StrengthenType	GemType
+Head	MaxHP	MaxHP
+Neck	RGS	RGS
+Body	DEF	DEF
+Weapon	ATK	ATK
+BraceletLeft	Dodge	Hit
+BraceletRight	Dodge	Tenacity
+RingLeft	Hit	Critical
+RingRight	Hit	Dodge

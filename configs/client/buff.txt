@@ -1,0 +1,4 @@
+buffid	属性	时间/秒	使用的特效
+id	AttrList	Time	Effect
+1	DEF;RGS	6	skill_xy4
+2	ATK	4	skill_xy5

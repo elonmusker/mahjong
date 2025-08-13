@@ -1,0 +1,9 @@
+﻿表情ID	表情名称	价格类型(1乐豆,6房卡)	数量	图标	渠道类型(0安卓,1IOS,2通用)
+ID	Name	Type	Num	ImageName	channelType
+1	鸡蛋	1	0	icon_jd	2
+2	啤酒	1	0	icon_pj	2
+3	亲吻	1	0	icon_qw	2
+4	水桶	1	0	icon_st	2
+5	鲜花	1	0	icon_xh	2
+6	炸弹	1	0	icon_zd	2
+7	抓鸡	1	0	icon_zj	2

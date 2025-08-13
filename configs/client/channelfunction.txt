@@ -1,0 +1,3 @@
+渠道id	充值	月卡	礼包码	QQ礼包
+id	Recharge	MonthCard	GiftCode	QQGigt
+DEBUG	TRUE	TRUE	TRUE	TRUE

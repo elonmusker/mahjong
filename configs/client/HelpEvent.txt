@@ -1,0 +1,2 @@
+引导ID	条件类型	执行条件	引导播放对话	引导响应点击事件	触发的事件通知(点击事件,对话结束释放通知事件)	引导说明
+EventID	ConditionType	ConditionValue	EventTalkIDList	EventClickID	EventName	Text

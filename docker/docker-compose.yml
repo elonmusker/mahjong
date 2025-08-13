@@ -1,0 +1,15 @@
+services:
+  mahjong:
+    build:
+      context: ./mahjong
+      dockerfile: Dockerfile
+    container_name: mahjong
+    ports:
+      - "9999:9999"
+    networks:
+      - mahjong-network
+    volumes:
+      - ../configs:/app/configs
+networks:
+  mahjong-network:
+    driver: bridge

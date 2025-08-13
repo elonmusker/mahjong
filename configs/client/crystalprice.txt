@@ -1,0 +1,13 @@
+﻿购买次数编号	清除竞技场挑战时间	清除竞技场刷新对手时间	增加竞技场挑战次数	决战检索次数	增加装备副本挑战次数	增加宝石副本挑战次数	增加经脉副本挑战次数	购买背包
+id	ArenaResetFightCD	ArenaResetRefreshCD	ArenaAddChallenge	DroiyanSearch	EquipInstanceAddChallenge	GemInstanceAddChallenge	MeridianInstanceAddChallenge	PackageBuyTimes
+0	20	10	50	15	50	100	30	200
+1	20	10	50	15	50	100	30	200
+2	20	10	50	15	50	100	30	200
+3	20	10	50	15	50	100	30	200
+4	20	10	50	15	50	100	30	200
+5	20	10	50	15	50	100	30	200
+6	20	10	50	15	50	100	30	200
+7	20	10	50	15	50	100	30	200
+8	20	10	50	15	50	100	30	200
+9	20	10	50	15	50	100	30	200
+10	20	10	50	15	50	100	30	200

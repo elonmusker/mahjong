@@ -1,0 +1,107 @@
+﻿系数名称	系数值	备注
+id	Value	Remarks
+Arena_FightTime	90	单场战斗时间
+Arena_OpponentsSize	4	对手长度
+Arena_OpponentsOffset	5	对手随机幅度
+Arena_ShowSize	30	排行榜展示长度
+Arena_MaxChallengeTimes	10	单日最大挑战时间
+Arena_FightCD	60	战斗冷却CD
+Arena_WinnerToken	60	获胜方奖励代币
+Arena_WinnerGold	3000	获胜方奖励金币
+Arena_LoserToken	40	战败方奖励代币
+Arena_RefreshCD	50	刷新间隔
+MonsterAtk	5	
+MonsterHit	10000	
+MonsterDodge	20	
+MonsterCritical	100	
+MonsterTenacity	2000	
+MonsterAtkAdd	3000	
+MonsterHitAdd	1500	
+MonsterDodgeAdd	1500	
+MonsterCriticalAdd	2000	
+MonsterTenacityAdd	5000	
+MonsterSPD	100	
+MonsterRNG	100	
+BattleCD	1	
+DungeonCD	2	
+Hero_Max_Gold	999999999	
+HeroMaxLevel	100	
+BulletSpeed	800	
+Offline_DungeonInterval	100	
+EffectMax	5	
+RequestRank_CD	60000	排行榜请求间隔
+Droiyan_WinnerGold	10000	决战金币奖励
+Droiyan_WinnerExp	1000	决战经验奖励
+Power_Factor	1250	
+Power_MaxHP	30000	
+Power_ATK	130000	
+Power_DEF	130000	
+Power_RGS	130000	
+Power_Critical	100000	
+Power_Tenacity	70000	
+Power_Hit	130000	
+Power_Dodge	70000	
+GuaidInstanceChallengTimes	50	新手副本挑战次数
+WorldBossAttackCD	30	世界BOSS挑战CD
+WorldBossChallengeTimes	4	世界BOSS挑战次数
+WorldBossFightTime	1800	世界BOSS击杀时间临界点
+MaxInspireTimes	10	最大鼓舞次数
+MailDefaultExistTime	604800	默认邮件存活时间
+PlayerEquipSize	200	最大装备数量
+ATKCD	0.8	攻击频率
+MinATK	10	不破防伤害
+CriticalMultiple	1500	暴击伤害
+MonsterSkill	0	怪物技能ID
+Droiyan_SearchInterval	1200	决战搜索时间
+Droiyan_MaxRed	100	决战红名点最大值
+Droiyan_YellowMax	60	决战黄名点
+MaxDroiyans	3	决战匹配对手最大数量
+NextRunDis	40	剧情箭头移动距离
+NextRunTime	500	剧情箭头移动时间
+Droiyan_FightTime	90	决战战斗最长时间，超过则输
+SrearchCrystal	15	决战寻找下个对手花费的元宝
+EquipSizeFloat	50	背包将满浮动
+BuyPackageSize	50	每次购买背包增加的容量
+WorldBossMaxHp	1600000000	世界BOSS最大血量
+WorldBossMinHp	25000000	世界BOSS最低血量
+ChatCD	5	聊天CD
+GodEquipCoefficient	10	神装等级间隔
+IsOpenRedDot	1	是否开启小红点
+MaxRoleName	8	名字长度上限
+DailyTaskActiveMax	150	每日活跃点上限
+Hero_Max_Crystal	99999999	元宝上限
+Hero_Max_RedPiece	99999999	最大持有神装碎片
+Hero_Max_StrenghenMaterial	99999999	最大持有强化材料
+Hero_Max_WingMaterial	99999999	最大持有羽毛
+Hero_Max_MeridianInstanceMaterial	99999999	最大持有经脉入场券
+Hero_Max_GemInstanceMaterial	99999999	最大持有宝石入场券
+Hero_Max_EquipInstanceMaterial	99999999	最大持有装备入场券
+ZoneServer_LevelLimit	90	跨服最低等级
+Offline_MaxOffline	86400	最大离线时间
+MaxMailCount	20	最大邮件数量
+Hero_Max_ArenaToken	99999999	最大竞技币
+Droiyan_LostRed	15	决战失败损失红名点数
+RoleMaxNum	3	角色最大数量
+Hero_Max_MerMaterial	99999999	最大经脉丹持有数量
+Hero_Max_GemMaterial	99999999	最大宝石碎片数量
+Droiyan_Red	60	达到红名的点数
+ChatRecordCount	30	聊天记录数
+ChatSystemRecordCount	10	系统聊天条数
+Droiyan_RobRate	3000	抢劫概率
+Droiyan_RedRobRate	8000	红名抢劫概率
+Droiyan_RevengeRobRate	10000	复仇抢劫概率
+Droiyan_WinRed	20	决战胜利获得红名点
+Droiyan_RedDamageMax	20	红名玩家损失血量上限
+Droiyan_RedDamageMin	5	红名玩家损失血量下限
+Hero_Max_StarMaterial	99999999	最大持有升星石
+MaxWorldBossRole	20	世界boss玩家最大角色数量
+HeroMaxExp	50000000	经验池储存上限
+SevenDayActivityOpenTime	5	首周签到开启延迟
+SevenDayActivitycloseOffset	5	首周签到关闭延迟
+ServerListSize	100	服务器列表一列最大值
+ChatMax	64	聊天输入长度
+ChatMaxSize	50	聊天显示长度
+MaxSkillLevel	100	最大技能等级
+MaxTreasureSize	4	藏宝图最大上限
+WorldBoss_FightTime	30	世界boss战斗时间
+TalkShowTime	3000	聊天气泡显示时间

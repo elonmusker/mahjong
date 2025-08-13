@@ -1,0 +1,6 @@
+﻿类型	排序ID	渠道	#活动名称	活动名称（无用字段）	邮件标题	邮件文字描述	邮件发送人	默认状态	开始时间	结束时间	关闭时间	默认配置(json格式)	Tip
+id	SortId	Channel	#Name	Name	MailTitle	MailContent	MailSender	Open	BeginTime	EndTime	CloseTime	Json	Tip
+DailySign	1	None	每日签到	ActName_eAT_DailySign	无	无	无	TRUE				{}	
+FirstRecharge	2	None	首充活动	ActName_eAT_FirstRecharge	首充奖励	以下是首充奖励，点击领取后获得奖励吧！	游戏管理员	TRUE				{"awards":[{"uniformId": 1, "count": 1}, {"uniformId": 1, "count": 1}, {"uniformId": 2, "count": 1}, {"uniformId": 3, "count": 1}]}	
+SignInOpenServer	3	None	开服首周登陆	ActName_eAT_SignInOpenServer	无	无	无	TRUE				{}	
+SignInPrize	4	None	7天登陆	ActName_eAT_SignInPrize	无	无	无	FALSE				{}	
